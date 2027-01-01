@@ -358,5 +358,37 @@ window.BK_CONFIG = {
         }
       ]
     }
+    ,
+    laddoo: {
+      id: 'laddoo',
+      name: 'LADDOO',
+      shortName: 'LADDOO',
+      title: 'The Mithai Mauler',
+      tagline: 'Sweet smile. Savage strikes. Bihar ka naya boss.',
+      bio: 'Laddoo enters the akhada with unstoppable energy and a sweet-toothed swagger. Never underestimate this fighter!',
+      personality: 'Fearless, powerful all-rounder',
+      accent: '#f3a33b',
+      accentDark: '#9b4d13',
+      aura: '#ffd27a',
+      secondary: '#fff0d8',
+      healthColor: '#f3a33b',
+      healthGlow: 'rgba(243, 163, 59, 0.75)',
+      headImg: 'assets/WhatsApp Image 2027-01-02 at 1.50.53 AM.jpeg',
+      portraitImg: 'assets/WhatsApp Image 2027-01-02 at 1.50.53 AM.jpeg',
+      fullImg: 'assets/WhatsApp Image 2027-01-02 at 1.50.53 AM.jpeg',
+      victoryAudio: 'assets/sanson-ki-mala-pey_31mMMGgl.mp3',
+      stats: { power: 90, speed: 82, swag: 99, special: 91 },
+      moveSpeed: 355,
+      jumpVel: -880,
+      scale: 1.0,
+      headScale: 0.37,
+      headOffsetY: -2,
+      winQuote: '"Laddoo ka naam yaad rakhna!"',
+      specials: [
+        { id: 'ld_sweet_strike', name: 'SWEET STRIKE', hint: 'Y / O', cost: 28, cooldown: 1.2, damage: 18, chip: 4, startup: 0.14, active: 0.22, recovery: 0.25, hitstun: 0.46, blockstun: 0.24, knockbackX: 500, knockbackY: -300, rangeX: 190, rangeY: 110, offsetY: -120, hitstop: 0.12, shake: 17, callout: 'LADDOO DHAMAKA!', color: '#f3a33b' },
+        { id: 'ld_mithai_rush', name: 'MITHAI RUSH', hint: '←/→ + Y / O', cost: 42, cooldown: 2.2, damage: 22, chip: 5, startup: 0.20, active: 0.28, recovery: 0.27, hitstun: 0.52, blockstun: 0.28, knockbackX: 320, knockbackY: -430, rangeX: 500, rangeY: 270, offsetY: -135, hitstop: 0.14, shake: 22, callout: 'MITHAI RUSH!', color: '#ffd27a' },
+        { id: 'ld_laddoo_legend', name: 'LADDOO LEGEND', hint: '↓ + Y / O · FULL', cost: 75, cooldown: 4.0, damage: 31, chip: 7, startup: 0.28, active: 0.42, recovery: 0.33, hitstun: 0.72, blockstun: 0.35, knockbackX: 660, knockbackY: -540, rangeX: 380, rangeY: 210, offsetY: -120, hitstop: 0.20, shake: 30, callout: 'LADDOO LEGEND!', color: '#ffb52e', isUltimate: true }
+      ]
+    }
   }
 };
