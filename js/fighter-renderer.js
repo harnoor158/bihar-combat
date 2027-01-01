@@ -13,6 +13,7 @@ class FighterRenderer {
     this.headImages = {};
     this._loadHead('ganeshsir', window.BK_CONFIG.CHARACTERS.ganeshsir.headImg);
     this._loadHead('chotapandit', window.BK_CONFIG.CHARACTERS.chotapandit.headImg);
+    this._loadHead('laddoo', window.BK_CONFIG.CHARACTERS.laddoo.headImg);
   }
 
   _loadHead(id, src) {
