@@ -381,7 +381,7 @@ window.BK_CONFIG = {
       moveSpeed: 355,
       jumpVel: -880,
       scale: 1.0,
-      headScale: 0.37,
+      headScale: 0.06,
       headOffsetY: -2,
       winQuote: '"Laddoo ka naam yaad rakhna!"',
       specials: [
