@@ -32,7 +32,7 @@ class UIController {
     window.BK_AUDIO.onVictoryStateChange = (playing, charId) => {
       const indicator = document.getElementById('victory-audio-status');
       if (!indicator) return;
-      const name = charId === 'ganeshsir' ? 'Ganesh Sir' : 'Chotapandit';
+      const name = window.BK_CONFIG.CHARACTERS[charId]?.name || charId;
       if (playing) {
         indicator.textContent = `♪ PLAYING ${name.toUpperCase()}'S VICTORY AUDIO`;
         indicator.classList.add('playing');
@@ -200,7 +200,7 @@ class UIController {
     document.getElementById('lobby-p2-card').classList.toggle('waiting', !state.hasGuest);
 
     // Highlight picker buttons
-    ['ganeshsir', 'chotapandit'].forEach(cid => {
+    ['ganeshsir', 'chotapandit', 'laddoo'].forEach(cid => {
       const hBtn = document.getElementById(`online-host-${cid}`);
       const gBtn = document.getElementById(`online-guest-${cid}`);
       hBtn.classList.toggle('selected', state.hostChar === cid);
@@ -319,7 +319,7 @@ class UIController {
       setTimeout(() => { btn.textContent = 'COPY LINK'; }, 1400);
     });
 
-    ['ganeshsir', 'chotapandit'].forEach(cid => {
+    ['ganeshsir', 'chotapandit', 'laddoo'].forEach(cid => {
       document.getElementById(`online-host-${cid}`).addEventListener('click', () => {
         if (this.net.role !== 'host') return;
         window.BK_AUDIO.playUI();
@@ -488,7 +488,7 @@ class UIController {
     this._fillFighterCard('select-p1', p1, isCpu ? 'YOU · A/D or ←/→ · F/G R/T H Y' : 'PLAYER 1 · A/D W/S • F/G R/T H Y');
     this._fillFighterCard('select-p2', p2, isCpu ? 'COMPUTER (AI OPPONENT)' : 'PLAYER 2 · ←/→ ↑/↓ • J/K U/I L O');
 
-    ['ganeshsir', 'chotapandit'].forEach(cid => {
+    ['ganeshsir', 'chotapandit', 'laddoo'].forEach(cid => {
       document.getElementById(`pick-p1-${cid}`).classList.toggle('selected', this.p1Choice === cid);
       document.getElementById(`pick-p2-${cid}`).classList.toggle('selected', this.p2Choice === cid);
       document.getElementById(`pick-p1-${cid}`).onclick = () => {
