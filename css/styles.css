@@ -1773,3 +1773,13 @@ body.is-mobile .menu-control-strip {
     overflow-y: auto;
   }
 }
+
+
+/* Prevent mobile browsers from double-tap zooming anywhere in the game. */
+html,
+body,
+#game-shell,
+#game-canvas,
+.screen {
+  touch-action: manipulation;
+}
