@@ -11,23 +11,15 @@
 class FighterRenderer {
   constructor() {
     this.headImages = {};
-    this.fullImages = {};
     this._loadHead('ganeshsir', window.BK_CONFIG.CHARACTERS.ganeshsir.headImg);
     this._loadHead('chotapandit', window.BK_CONFIG.CHARACTERS.chotapandit.headImg);
     this._loadHead('laddoo', window.BK_CONFIG.CHARACTERS.laddoo.headImg);
-    this._loadFullImage('laddoo', window.BK_CONFIG.CHARACTERS.laddoo.fullImg);
   }
 
   _loadHead(id, src) {
     const img = new Image();
     img.src = src;
     this.headImages[id] = img;
-  }
-
-  _loadFullImage(id, src) {
-    const img = new Image();
-    img.src = src;
-    this.fullImages[id] = img;
   }
 
   draw(ctx, fighter, time) {
@@ -148,34 +140,6 @@ class FighterRenderer {
     // Apply body hip offset & tilt
     ctx.translate(pose.hipX || 0, pose.hipY || 0);
     ctx.rotate(pose.bodyTilt || 0);
-
-    // Laddoo uses his own uploaded full-character artwork, not another fighter's
-    // generated body with a swapped head. Physics and hitboxes remain identical.
-    if (id === 'laddoo') {
-      const image = this.fullImages.laddoo;
-      if (image && image.complete && image.naturalWidth > 0) {
-        const maxW = 176;
-        const maxH = 238;
-        const fit = Math.min(maxW / image.naturalWidth, maxH / image.naturalHeight);
-        const w = image.naturalWidth * fit;
-        const h = image.naturalHeight * fit;
-        if (isGhost) ctx.filter = 'brightness(1.8) sepia(1) saturate(4)';
-        else if (hitFlash) ctx.filter = 'brightness(2.4)';
-        ctx.drawImage(image, -w / 2, -h - 5, w, h);
-        ctx.filter = 'none';
-      } else {
-        // Keep a visible fallback while the uploaded artwork loads.
-        ctx.fillStyle = hitFlash ? '#ffffff' : '#f3a33b';
-        ctx.strokeStyle = '#1b0907';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.roundRect(-43, -202, 86, 194, 24);
-        ctx.fill();
-        ctx.stroke();
-      }
-      ctx.restore();
-      return;
-    }
 
     // Outfit palette
     const skin = hitFlash ? '#ffffff' : (isGanesh ? '#eab897' : '#d89b72');
