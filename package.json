@@ -1,0 +1,12 @@
+{
+  "name": "bihar-kombat",
+  "version": "1.0.0",
+  "description": "BIHAR KOMBAT — Online & Mobile 1v1 Arcade Fighting Game featuring Ganesh Sir vs Chotapandit",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

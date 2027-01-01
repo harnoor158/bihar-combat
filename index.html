@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>BIHAR KOMBAT — Ganesh Sir vs Chotapandit</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Live 60FPS HTML5 Canvas -->
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+    <!-- ================================================================
+         SCREEN 1: MAIN MENU
+         ================================================================ -->
+    <section id="screen-menu" class="screen active">
+      <div class="top-audio-bar">
+        <span class="badge-tag">★ PATNA ARCADE EDITION ★</span>
+        <div class="audio-controls">
+          <button class="icon-btn js-mute-btn" type="button">🔊 SOUND</button>
+          <input class="vol-slider js-volume-slider" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
+        </div>
+      </div>
+
+      <!-- Hero Fighters -->
+      <div class="menu-hero left-hero">
+        <img src="assets/ganeshsir-portrait.png" alt="Ganesh Sir" />
+        <div class="hero-ribbon">GANESH SIR</div>
+      </div>
+      <div class="menu-hero right-hero">
+        <img src="assets/chotapandit-portrait.png" alt="Chotapandit" />
+        <div class="hero-ribbon crimson">CHOTAPANDIT</div>
+      </div>
+
+      <!-- Center Title & 3 Clear Play Modes -->
+      <div class="menu-center">
+        <div class="kicker">MITHILA AKHADA PRESENTS</div>
+        <h1 class="game-title">
+          <span class="title-top">BIHAR</span>
+          <span class="title-bottom">KOMBAT</span>
+        </h1>
+        <p class="subtitle">GANESH SIR <em>VS</em> CHOTAPANDIT</p>
+
+        <div class="menu-buttons">
+          <button id="btn-play-cpu" class="arcade-btn primary" type="button">🤖 VS COMPUTER</button>
+          <button id="btn-play-online" class="arcade-btn online-cta" type="button">🌐 ONLINE 1v1 (2 LAPTOPS)</button>
+          <div class="menu-row">
+            <button id="btn-play-local" class="arcade-btn secondary" type="button">⌨ LOCAL 2P</button>
+            <button id="btn-howto" class="arcade-btn secondary" type="button">HOW TO PLAY</button>
+            <button id="btn-fighters" class="arcade-btn secondary" type="button">FIGHTERS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean One-Player Controls Guide (works for VS Computer & Online 1v1!) -->
+      <div class="menu-control-strip">
+        <div class="ctrl-col p1">
+          <strong>YOUR CONTROLS (VS COMPUTER &amp; ONLINE 1v1)</strong>
+          <span><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> Move &nbsp;<kbd>W</kbd>/<kbd>↑</kbd> Jump &nbsp;<kbd>S</kbd>/<kbd>↓</kbd> Crouch &nbsp;<kbd>F</kbd>/<kbd>G</kbd> Punch &nbsp;<kbd>R</kbd>/<kbd>T</kbd> Kick &nbsp;<kbd>H</kbd> Block &nbsp;<kbd>Y</kbd> Special &nbsp;<kbd>Shift</kbd> Dodge</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 1.5: ONLINE 1v1 MULTIPLAYER LOBBY (DIFFERENT LAPTOPS!)
+         ================================================================ -->
+    <section id="screen-online" class="screen">
+      <div class="select-header">
+        <button id="btn-online-back" class="icon-btn" type="button">← MENU</button>
+        <h2 class="section-title">ONLINE 1v1 — 2 LAPTOPS</h2>
+        <span id="online-ping" class="badge-tag">PING: --</span>
+      </div>
+
+      <div id="online-status" class="online-status">Create a room or enter your friend's 4-letter code!</div>
+
+      <!-- Entry Panel: Create or Join -->
+      <div id="online-entry-panel" class="online-entry">
+        <div class="online-box">
+          <h3>HOST A FIGHT</h3>
+          <p>Start a private room and send the 4-letter code or link to your friend's laptop.</p>
+          <button id="btn-create-room" class="arcade-btn primary" type="button">CREATE ROOM</button>
+        </div>
+
+        <div class="online-divider">OR</div>
+
+        <div class="online-box join">
+          <h3>JOIN FRIEND'S ROOM</h3>
+          <p>Enter the 4-letter room code shown on your friend's screen:</p>
+          <input id="input-room-code" class="room-code-input" type="text" maxlength="6" placeholder="ABCD" autocomplete="off" />
+          <button id="btn-join-room" class="arcade-btn secondary join-btn" type="button">JOIN ROOM</button>
+        </div>
+      </div>
+
+      <!-- Active Room Panel -->
+      <div id="online-room-panel" class="online-room" style="display: none;">
+        <div class="room-share-bar">
+          <div class="room-code-pill">
+            <span>ROOM CODE</span>
+            <strong id="room-code-display">----</strong>
+          </div>
+          <div class="share-link-wrap">
+            <input id="room-share-url" type="text" readonly value="" />
+            <button id="btn-copy-link" class="icon-btn" type="button">COPY LINK</button>
+          </div>
+        </div>
+
+        <div class="lobby-fighters">
+          <!-- Host P1 Card -->
+          <div id="lobby-p1-card" class="lobby-card">
+            <div id="lobby-p1-badge" class="slot-pill p1">PLAYER 1 (HOST)</div>
+            <img id="lobby-p1-img" src="assets/ganeshsir-portrait.png" alt="Host" />
+            <h3 id="lobby-p1-name">GANESH SIR</h3>
+            <div class="roster-picks">
+              <button id="online-host-ganeshsir" class="pick-chip" type="button">Ganesh Sir</button>
+              <button id="online-host-chotapandit" class="pick-chip" type="button">Chotapandit</button>
+            </div>
+          </div>
+
+          <div class="big-vs">VS</div>
+
+          <!-- Guest P2 Card -->
+          <div id="lobby-p2-card" class="lobby-card p2 waiting">
+            <div id="lobby-p2-badge" class="slot-pill p2">WAITING FOR FRIEND</div>
+            <img id="lobby-p2-img" src="assets/chotapandit-portrait.png" alt="Guest" />
+            <h3 id="lobby-p2-name">WAITING...</h3>
+            <div class="roster-picks">
+              <button id="online-guest-ganeshsir" class="pick-chip" type="button">Ganesh Sir</button>
+              <button id="online-guest-chotapandit" class="pick-chip" type="button">Chotapandit</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lobby-actions">
+          <button id="btn-leave-room" class="icon-btn" type="button">LEAVE ROOM</button>
+          <button id="btn-online-ready" class="arcade-btn secondary" type="button" style="display:none;">CLICK WHEN READY</button>
+          <button id="btn-online-start" class="arcade-btn primary" type="button">FIGHT!</button>
+        </div>
+      </div>
+
+      <div class="online-hint">
+        <b>Same Wi-Fi:</b> Friend opens the copied link on their laptop. &nbsp;<b>Different Wi-Fi:</b> Run a free tunnel (e.g. <code>cloudflared tunnel --url http://localhost:8765</code>) and send them the HTTPS link!
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 2: CHARACTER SELECTION (VS COMPUTER & LOCAL 2P)
+         ================================================================ -->
+    <section id="screen-select" class="screen">
+      <div class="select-header">
+        <button id="btn-select-back" class="icon-btn" type="button">← MENU</button>
+        <h2 class="section-title">CHOOSE YOUR FIGHTER</h2>
+        <div class="mode-toggle">
+          <button id="btn-mode-cpu" class="mode-btn active" type="button">VS CPU</button>
+          <button id="btn-mode-2p" class="mode-btn" type="button">LOCAL 2P</button>
+        </div>
+      </div>
+
+      <div class="select-arena">
+        <div id="select-p1-card" class="fighter-card p1-card">
+          <div class="slot-pill p1">PLAYER 1</div>
+          <div class="card-portrait">
+            <img id="select-p1-img" src="assets/ganeshsir-portrait.png" alt="Player 1 Fighter" />
+          </div>
+          <h3 id="select-p1-name">GANESH SIR</h3>
+          <div id="select-p1-title" class="card-title">The Final Warning</div>
+          <p id="select-p1-bio" class="card-bio"></p>
+          <div class="stat-list">
+            <div class="stat-row"><span>PWR</span><div class="stat-bar"><i id="select-p1-stat-pow"></i></div></div>
+            <div class="stat-row"><span>SPD</span><div class="stat-bar"><i id="select-p1-stat-spd"></i></div></div>
+            <div class="stat-row"><span>SWG</span><div class="stat-bar"><i id="select-p1-stat-swg"></i></div></div>
+            <div class="stat-row"><span>SPC</span><div class="stat-bar"><i id="select-p1-stat-spc"></i></div></div>
+          </div>
+          <div class="roster-picks">
+            <button id="pick-p1-ganeshsir" class="pick-chip" type="button">Ganesh Sir</button>
+            <button id="pick-p1-chotapandit" class="pick-chip" type="button">Chotapandit</button>
+          </div>
+          <div id="select-p1-ctrl" class="card-ctrl"></div>
+        </div>
+
+        <div class="select-center">
+          <div class="big-vs">VS</div>
+          <button id="btn-swap-sides" class="icon-btn" type="button">⇄ SWAP</button>
+          <button id="btn-start-fight" class="arcade-btn primary fight-btn" type="button">FIGHT!</button>
+          <div class="match-meta">BEST OF 3 · 99s · 100 HP</div>
+        </div>
+
+        <div id="select-p2-card" class="fighter-card p2-card">
+          <div class="slot-pill p2">PLAYER 2</div>
+          <div class="card-portrait">
+            <img id="select-p2-img" src="assets/chotapandit-portrait.png" alt="Player 2 Fighter" />
+          </div>
+          <h3 id="select-p2-name">CHOTAPANDIT</h3>
+          <div id="select-p2-title" class="card-title">The Crimson Cyclone</div>
+          <p id="select-p2-bio" class="card-bio"></p>
+          <div class="stat-list">
+            <div class="stat-row"><span>PWR</span><div class="stat-bar"><i id="select-p2-stat-pow"></i></div></div>
+            <div class="stat-row"><span>SPD</span><div class="stat-bar"><i id="select-p2-stat-spd"></i></div></div>
+            <div class="stat-row"><span>SWG</span><div class="stat-bar"><i id="select-p2-stat-swg"></i></div></div>
+            <div class="stat-row"><span>SPC</span><div class="stat-bar"><i id="select-p2-stat-spc"></i></div></div>
+          </div>
+          <div class="roster-picks">
+            <button id="pick-p2-ganeshsir" class="pick-chip" type="button">Ganesh Sir</button>
+            <button id="pick-p2-chotapandit" class="pick-chip" type="button">Chotapandit</button>
+          </div>
+          <div id="select-p2-ctrl" class="card-ctrl"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 2.5: DRAMATIC VS SPLASH
+         ================================================================ -->
+    <section id="screen-vs" class="screen">
+      <div class="vs-panel vs-left">
+        <img id="vs-p1-img" src="assets/ganeshsir-portrait.png" alt="P1" />
+        <div class="vs-info">
+          <h2 id="vs-p1-name">GANESH SIR</h2>
+          <p id="vs-p1-title">The Final Warning</p>
+        </div>
+      </div>
+      <div class="vs-flash-emblem">VS</div>
+      <div class="vs-panel vs-right">
+        <img id="vs-p2-img" src="assets/chotapandit-portrait.png" alt="P2" />
+        <div class="vs-info">
+          <h2 id="vs-p2-name">CHOTAPANDIT</h2>
+          <p id="vs-p2-title">The Crimson Cyclone</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 3: FIGHTING ARENA HUD
+         ================================================================ -->
+    <section id="screen-fight" class="screen hud-layer">
+      <div class="hud-top">
+        <div class="hud-side left">
+          <div class="hud-portrait p1">
+            <img id="hud-p1-portrait" src="assets/ganeshsir-portrait.png" alt="P1" />
+          </div>
+          <div class="hud-bars">
+            <div class="hud-name-row">
+              <span id="hud-p1-name" class="hud-name">GANESH SIR</span>
+              <span id="hud-p1-rounds" class="round-orbs">
+                <i class="round-orb"></i><i class="round-orb"></i>
+              </span>
+              <span id="hud-p1-hp-num" class="hp-num">100</span>
+            </div>
+            <div class="hp-shell">
+              <div id="hud-p1-hp-trail" class="hp-trail p1"></div>
+              <div id="hud-p1-hp" class="hp-fill p1"></div>
+            </div>
+            <div class="energy-shell">
+              <div id="hud-p1-energy" class="energy-fill p1"></div>
+            </div>
+            <div id="hud-p1-specials" class="special-chips"></div>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="hud-round-label" class="round-label">ROUND 1</div>
+          <div id="hud-timer" class="timer-box">99</div>
+          <div class="hud-mini-btns">
+            <button id="btn-hud-pause" class="mini-btn" type="button" title="Pause (Esc)">❚❚</button>
+            <button class="mini-btn js-mute-btn" type="button" title="Mute">🔊</button>
+            <button id="btn-toggle-touch" class="mini-btn" type="button" title="Toggle Touch Controls">🎮</button>
+            <span id="hud-ping-badge" class="mini-ping" style="display:none;">--ms</span>
+          </div>
+        </div>
+
+        <div class="hud-side right">
+          <div class="hud-bars">
+            <div class="hud-name-row">
+              <span id="hud-p2-hp-num" class="hp-num">100</span>
+              <span id="hud-p2-rounds" class="round-orbs">
+                <i class="round-orb"></i><i class="round-orb"></i>
+              </span>
+              <span id="hud-p2-name" class="hud-name">CHOTAPANDIT</span>
+            </div>
+            <div class="hp-shell right">
+              <div id="hud-p2-hp-trail" class="hp-trail p2"></div>
+              <div id="hud-p2-hp" class="hp-fill p2"></div>
+            </div>
+            <div class="energy-shell right">
+              <div id="hud-p2-energy" class="energy-fill p2"></div>
+            </div>
+            <div id="hud-p2-specials" class="special-chips right"></div>
+          </div>
+          <div class="hud-portrait p2">
+            <img id="hud-p2-portrait" src="assets/chotapandit-portrait.png" alt="P2" />
+          </div>
+        </div>
+      </div>
+
+      <div id="hud-p1-combo" class="combo-badge left"></div>
+      <div id="hud-p2-combo" class="combo-badge right"></div>
+      <div id="arena-announcement" class="arena-announcement"></div>
+
+      <div id="hud-bottom-strip" class="hud-bottom-strip">
+        <span><b>CONTROLS:</b> A/D or ←/→ Move · W/↑ Jump · S/↓ Crouch · F/G Punch · R/T Kick · H Block · Y Special · Shift Dodge</span>
+      </div>
+
+      <!-- ==============================================================
+           AUTO-SHOWN MOBILE TOUCH CONTROLS (Phones, Tablets & Touchscreens)
+           ============================================================== -->
+      <div id="mobile-controls" class="mobile-controls" aria-label="Touch Game Controls">
+        <!-- Left Thumb: D-Pad (Movement, Jump, Crouch) -->
+        <div id="mobile-dpad" class="m-dpad">
+          <button class="m-btn m-up" data-action="up" type="button" aria-label="Jump">▲<span>JUMP</span></button>
+          <div class="m-dpad-mid">
+            <button class="m-btn m-left" data-action="left" type="button" aria-label="Move Left">◀</button>
+            <button class="m-btn m-right" data-action="right" type="button" aria-label="Move Right">▶</button>
+          </div>
+          <button class="m-btn m-down" data-action="down" type="button" aria-label="Crouch">▼<span>DUCK</span></button>
+        </div>
+
+        <!-- Right Thumb: Arcade Action Buttons -->
+        <div class="m-actions">
+          <div class="m-row m-top-row">
+            <button id="mbtn-dodge" class="m-btn m-dodge" data-action="dodge" type="button">DG<span>DODGE</span></button>
+            <button id="mbtn-block" class="m-btn m-block" data-action="block" type="button">BLK<span>BLOCK</span></button>
+            <button id="mbtn-special" class="m-btn m-special" data-action="special" type="button">★<span>SPECIAL</span></button>
+          </div>
+          <div class="m-row m-mid-row">
+            <button class="m-btn m-lp" data-action="lp" type="button">LP<span>PUNCH</span></button>
+            <button class="m-btn m-hp" data-action="hp" type="button">HP<span>HEAVY</span></button>
+          </div>
+          <div class="m-row m-bot-row">
+            <button class="m-btn m-lk" data-action="lk" type="button">LK<span>KICK</span></button>
+            <button class="m-btn m-hk" data-action="hk" type="button">HK<span>HEAVY</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gentle Landscape Rotation Tip (only on portrait phones) -->
+    <div id="mobile-rotate-tip" class="rotate-tip">
+      <span>📱↻ Rotate your phone sideways (landscape) for the best fighting experience!</span>
+      <button id="btn-dismiss-rotate" type="button">OK</button>
+    </div>
+
+    <!-- ================================================================
+         SCREEN 4: WINNER SCREEN
+         ================================================================ -->
+    <section id="screen-winner" class="screen">
+      <div id="winner-card" class="winner-card">
+        <div class="winner-crown">👑 CHAMPION OF BIHAR AKHADA 👑</div>
+        <div class="winner-body">
+          <div class="winner-portrait-wrap">
+            <img id="winner-img" src="assets/ganeshsir.jpg" alt="Champion" />
+          </div>
+          <div class="winner-info">
+            <h2 id="winner-name">GANESH SIR WINS!</h2>
+            <div id="winner-subtitle" class="winner-subtitle">The Final Warning</div>
+            <p id="winner-quote" class="winner-quote"></p>
+            <div id="victory-audio-status" class="audio-status playing">♪ PLAYING VICTORY AUDIO</div>
+            <div id="winner-rematch-note" class="rematch-note" style="display:none;"></div>
+            <div class="winner-audio-row">
+              <button class="icon-btn js-mute-btn" type="button">🔊 SOUND</button>
+              <input class="vol-slider js-volume-slider" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
+            </div>
+            <div class="winner-actions">
+              <button id="btn-replay-victory" class="arcade-btn secondary" type="button">↻ REPLAY VICTORY</button>
+              <button id="btn-rematch" class="arcade-btn primary" type="button">⚔ REMATCH</button>
+            </div>
+            <div class="winner-sub-actions">
+              <button id="btn-winner-select" class="link-btn" type="button">Change Fighters</button>
+              <button id="btn-winner-menu" class="link-btn" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MODALS: HOW TO PLAY, FIGHTERS & PAUSE
+         ================================================================ -->
+    <div id="modal-howto" class="modal-backdrop">
+      <div class="modal-box">
+        <button class="modal-close" type="button">✕</button>
+        <h3>HOW TO PLAY — BIHAR KOMBAT</h3>
+        <div class="howto-grid">
+          <div class="howto-col p1">
+            <h4>VS COMPUTER &amp; ONLINE 1v1 (EASIEST!)</h4>
+            <ul>
+              <li><kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> Move Left / Right</li>
+              <li><kbd>W</kbd> or <kbd>↑</kbd> Jump &nbsp;·&nbsp; <kbd>S</kbd> or <kbd>↓</kbd> Crouch</li>
+              <li><kbd>F</kbd> or <kbd>J</kbd> Light Punch &nbsp;·&nbsp; <kbd>G</kbd> or <kbd>K</kbd> Heavy Punch</li>
+              <li><kbd>R</kbd> or <kbd>U</kbd> Light Kick &nbsp;·&nbsp; <kbd>T</kbd> or <kbd>I</kbd> Heavy Kick</li>
+              <li><kbd>H</kbd> or <kbd>L</kbd> Block &nbsp;·&nbsp; <kbd>Y</kbd> or <kbd>O</kbd> Special</li>
+              <li><kbd>Shift</kbd> or <kbd>Double-Tap</kbd> Dodge Dash</li>
+            </ul>
+            <p class="sp-note"><b>3 Specials per Fighter:</b> Neutral <b>Y</b> · Direction + <b>Y</b> · Down + <b>Y</b> (or Full Meter!)</p>
+          </div>
+          <div class="howto-col p2">
+            <h4>ONLINE 1v1 (FROM DIFFERENT LAPTOPS)</h4>
+            <ul>
+              <li>1. Click <b>ONLINE 1v1</b> on the Main Menu.</li>
+              <li>2. Host clicks <b>CREATE ROOM</b> and gets a 4-letter code + shareable link.</li>
+              <li>3. Friend opens that link (or enters the code) on their laptop and clicks <b>JOIN ROOM</b>.</li>
+              <li>4. Both pick their fighter, Guest clicks <b>READY</b>, Host clicks <b>FIGHT!</b></li>
+            </ul>
+            <p class="sp-note"><b>Local 2P (1 Keyboard):</b> P1 uses A/D W/S F/G R/T H Y · P2 uses ←/→ ↑/↓ J/K U/I L O.</p>
+          </div>
+        </div>
+        <p class="howto-tip">💡 Chain hits quickly (Light Punch → Heavy Punch → Heavy Kick → Special) to build massive <b>COMBOS</b>! Best of 3 rounds wins.</p>
+      </div>
+    </div>
+
+    <div id="modal-fighters" class="modal-backdrop">
+      <div class="modal-box">
+        <button class="modal-close" type="button">✕</button>
+        <h3>MEET THE FIGHTERS</h3>
+        <div class="fighters-grid">
+          <div class="bio-card">
+            <img src="assets/ganeshsir-portrait.png" alt="Ganesh Sir" />
+            <h4>GANESH SIR</h4>
+            <span class="bio-tag">The Final Warning</span>
+            <p>Wearing his legendary glittery white Nehru waistcoat and calm smirk, Ganesh Sir fights with massive power and thunderous finishing blows. Specials: <b>Signature Punch</b>, <b>Desi Thunder Strike</b>, and <b>Sir's Final Warning</b>.</p>
+          </div>
+          <div class="bio-card crimson">
+            <img src="assets/chotapandit-portrait.png" alt="Chotapandit" />
+            <h4>CHOTAPANDIT</h4>
+            <span class="bio-tag">The Crimson Cyclone</span>
+            <p>Fast, fiery, and unpredictable! With his glowing red tilak, iconic mustache, and crimson shirt, Chotapandit overwhelms opponents with blazing speed. Specials: <b>Rapid-Fire Punches</b>, <b>Chota Tornado</b>, and <b>Pandit Power</b>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="modal-backdrop">
+      <div class="modal-box pause-box">
+        <h3>PAUSED</h3>
+        <div class="pause-audio">
+          <button class="icon-btn js-mute-btn" type="button">🔊 SOUND</button>
+          <input class="vol-slider js-volume-slider" type="range" min="0" max="1" step="0.05" value="0.85" />
+        </div>
+        <div class="pause-btns">
+          <button id="btn-resume" class="arcade-btn primary" type="button">RESUME</button>
+          <button id="btn-pause-rematch" class="arcade-btn secondary" type="button">RESTART MATCH</button>
+          <button id="btn-pause-menu" class="arcade-btn secondary" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/mobile.js"></script>
+  <script src="js/arena.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/fighter-renderer.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('game-canvas');
+      const ui = new window.UIController();
+      const game = new window.GameController(canvas, ui);
+      const mobile = new window.MobileControls();
+      ui.attachGame(game);
+      game.attachMobileControls(mobile);
+      mobile.attachGame(game);
+    });
+  </script>
+</body>
+</html>
