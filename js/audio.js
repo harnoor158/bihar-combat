@@ -20,7 +20,8 @@ class AudioEngine {
     // Preload exact uploaded victory audio elements
     this.victoryTracks = {
       ganeshsir: this._createVictoryAudio(window.BK_CONFIG.CHARACTERS.ganeshsir.victoryAudio),
-      chotapandit: this._createVictoryAudio(window.BK_CONFIG.CHARACTERS.chotapandit.victoryAudio)
+      chotapandit: this._createVictoryAudio(window.BK_CONFIG.CHARACTERS.chotapandit.victoryAudio),
+      laddoo: this._createVictoryAudio(window.BK_CONFIG.CHARACTERS.laddoo.victoryAudio)
     };
 
     this.activeVictoryChar = null;
