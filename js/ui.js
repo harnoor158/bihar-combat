@@ -247,6 +247,15 @@ class UIController {
       this.showScreen('select');
     });
 
+    document.getElementById('btn-select-laddoo').addEventListener('click', () => {
+      window.BK_AUDIO.playUI();
+      this.mode = 'cpu';
+      this.p1Choice = 'laddoo';
+      this._renderSelectCards();
+      document.getElementById('modal-fighters').classList.remove('open');
+      this.showScreen('select');
+    });
+
     document.getElementById('btn-howto').addEventListener('click', () => {
       window.BK_AUDIO.playUI();
       document.getElementById('modal-howto').classList.add('open');
